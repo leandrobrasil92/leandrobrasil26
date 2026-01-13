@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pátio Brasfrigo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: #333;
+            min-height: 100vh;
+        }
+
+        /* Cores Minerva Foods */
+        :root {
+            --minerva-primary: #0066cc;
+            --minerva-secondary: #004499;
+            --minerva-accent: #ff6600;
+            --minerva-success: #00aa44;
+            --minerva-warning: #ffaa00;
+            --minerva-danger: #cc0000;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .header h1 {
+            color: var(--minerva-primary);
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h2 {
+            color: var(--minerva-secondary);
+            font-size: 1.5em;
+            font-weight: 300;
+        }
+
+        .user-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid var(--minerva-primary);
+        }
+
+        .user-welcome {
+            color: var(--minerva-secondary);
+            font-weight: bold;
+        }
+
+        .auth-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .login-form, .create-user-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        label {
+            font-weight: bold;
+            color: var(--minerva-secondary);
+        }
+
+        input {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--minerva-primary);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            background: var(--minerva-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--minerva-secondary);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--minerva-accent);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #e55a00;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: var(--minerva-success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #008833;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: var(--minerva-danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #aa0000;
+            transform: translateY(-2px);
+        }
+
+        .main-content {
+            display: none;
+        }
+
+        .tabs {
+            display: flex;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 5px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 15px;
+            background: transparent;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            color: var(--minerva-secondary);
+        }
+
+        .tab.active {
+            background: var(--minerva-primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .tab-content {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: var(--minerva-primary);
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        .status-pago {
+            background: var(--minerva-success);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .status-pendente {
+            background: var(--minerva-warning);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .total-summary {
+            background: var(--minerva-primary);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .total-summary h3 {
+            margin-bottom: 10px;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .master-only {
+            display: none;
+        }
+
+        .create-user-toggle {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .header h2 {
+                font-size: 1.2em;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .user-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Seção de Autenticação -->
+        <div id="authSection" class="auth-section">
+            <div class="header">
+                <h1>🏢 Minerva S.A</h1>
+                <h2>Pátio Brasfrigo</h2>
+            </div>
+            
+            <div id="loginForm">
+                <h3 style="text-align: center; color: var(--minerva-primary); margin-bottom: 20px;">Login do Sistema</h3>
+                <form class="login-form" onsubmit="login(event)">
+                    <div class="form-group">
+                        <label for="username">Usuário:</label>
+                        <input type="text" id="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Senha:</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Entrar</button>
+                </form>
+                
+                <div class="create-user-toggle">
+                    <button type="button" class="btn btn-secondary" onclick="toggleCreateUser()">Criar Usuário</button>
+                </div>
+                
+                <div id="createUserForm" class="hidden" style="margin-top: 30px; padding-top: 30px; border-top: 2px solid #eee;">
+                    <h3 style="text-align: center; color: var(--minerva-accent); margin-bottom: 20px;">Criar Novo Usuário</h3>
+                    <form class="create-user-form" onsubmit="createUser(event)">
+                        <div class="form-group">
+                            <label for="newUsername">Novo Usuário:</label>
+                            <input type="text" id="newUsername" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="newPassword">Nova Senha:</label>
+                            <input type="password" id="newPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="userProfile">Perfil:</label>
+                            <select id="userProfile" required style="padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px;">
+                                <option value="user">Usuário</option>
+                                <option value="admin">Administrador</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-success">Criar Usuário</button>
+                        <button type="button" class="btn btn-secondary" onclick="toggleCreateUser()">Cancelar</button>
+                    </form>
+                </div>
+                
+                <div id="authMessage"></div>
+            </div>
+        </div>
+
+        <!-- Conteúdo Principal -->
+        <div id="mainContent" class="main-content">
+            <div class="header">
+                <h1>🏢 Minerva S.A</h1>
+                <h2>Pátio Brasfrigo</h2>
+                <div class="user-info">
+                    <span id="userWelcome" class="user-welcome"></span>
+                    <div>
+                        <button class="btn btn-danger" onclick="logout()">Sair</button>
+                        <button id="masterControls" class="btn btn-secondary master-only" onclick="showMasterControls()">Controles Master</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Abas -->
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('registro')">📝 Registro</button>
+                <button class="tab" onclick="showTab('consulta')">📊 Consulta</button>
+                <button class="tab" onclick="showTab('relatorios')">📈 Relatórios</button>
+                <button class="tab" onclick="showTab('usuarios')">👥 Usuários</button>
+            </div>
+
+            <!-- Aba Registro -->
+            <div id="registro" class="tab-content active">
+                <h3>Registro de Veículos</h3>
+                <form id="vehicleForm" onsubmit="registerVehicle(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="placa">Placa:</label>
+                            <input type="text" id="placa" required style="text-transform: uppercase;">
+                        </div>
+                        <div class="form-group">
+                            <label for="motorista">Motorista:</label>
+                            <input type="text" id="motorista" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="empresa">Empresa:</label>
+                            <input type="text" id="empresa" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dataEntrada">Data de Entrada:</label>
+                            <input type="date" id="dataEntrada" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dataSaida">Data de Saída:</label>
+                            <input type="date" id="dataSaida">
+                        </div>
+                        <div class="form-group">
+                            <label for="valorDiaria">Valor da Diária (R$):</label>
+                            <input type="number" id="valorDiaria" step="0.01" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Registrar Veículo</button>
+                </form>
+                <div id="registerMessage"></div>
+            </div>
+
+            <!-- Aba Consulta -->
+            <div id="consulta" class="tab-content">
+                <h3>Consulta de Veículos</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="searchPlaca">Buscar por Placa:</label>
+                        <input type="text" id="searchPlaca" placeholder="Digite a placa..." oninput="filterVehicles()">
+                    </div>
+                    <div class="form-group">
+                        <label for="searchEmpresa">Buscar por Empresa:</label>
+                        <input type="text" id="searchEmpresa" placeholder="Digite a empresa..." oninput="filterVehicles()">
+                    </div>
+                    <div class="form-group">
+                        <label for="filterStatus">Status:</label>
+                        <select id="filterStatus" onchange="filterVehicles()">
+                            <option value="">Todos</option>
+                            <option value="ativo">Ativos</option>
+                            <option value="finalizado">Finalizados</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table id="vehiclesTable">
+                        <thead>
+                            <tr>
+                                <th>Placa</th>
+                                <th>Motorista</th>
+                                <th>Empresa</th>
+                                <th>Entrada</th>
+                                <th>Saída</th>
+                                <th>Dias</th>
+                                <th>Valor Diária</th>
+                                <th>Valor Total</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vehiclesTableBody">
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div id="totalSummary" class="total-summary">
+                    <h3>Resumo Financeiro</h3>
+                    <p>Total de Veículos: <span id="totalVehicles">0</span></p>
+                    <p>Total a Receber: <span id="totalReceiver">R$ 0,00</span></p>
+                </div>
+            </div>
+
+            <!-- Aba Relatórios -->
+            <div id="relatorios" class="tab-content">
+                <h3>Relatórios</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reportStart">Data Início:</label>
+                        <input type="date" id="reportStart">
+                    </div>
+                    <div class="form-group">
+                        <label for="reportEnd">Data Fim:</label>
+                        <input type="date" id="reportEnd">
+                    </div>
+                    <div class="form-group">
+                        <button class="btn btn-primary" onclick="generateReport()">Gerar Relatório</button>
+                    </div>
+                </div>
+                
+                <div id="reportResults"></div>
+                
+                <div class="master-only" style="margin-top: 30px; padding-top: 30px; border-top: 2px solid #eee;">
+                    <h4>Controles Master</h4>
+                    <div class="form-row">
+                        <button class="btn btn-danger" onclick="clearAllData()">Limpar Todos os Dados</button>
+                        <button class="btn btn-secondary" onclick="exportData()">Exportar Dados</button>
+                        <input type="file" id="importFile" accept=".json" style="display: none;" onchange="importData(event)">
+                        <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()">Importar Dados</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aba Usuários -->
+            <div id="usuarios" class="tab-content">
+                <h3>Gerenciamento de Usuários</h3>
+                <div class="table-container">
+                    <table id="usersTable">
+                        <thead>
+                            <tr>
+                                <th>Usuário</th>
+                                <th>Perfil</th>
+                                <th>Data Criação</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sistema de usuários e autenticação
+        let currentUser = null;
+        let users = {};
+        let vehicles = [];
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeSystem();
+            loadData();
+            setDefaultDate();
+        });
+
+        function initializeSystem() {
+            console.log('🚀 Inicializando sistema...');
+            
+            // Carregar usuários do localStorage
+            const savedUsers = localStorage.getItem('patioUsers');
+            if (savedUsers) {
+                try {
+                    users = JSON.parse(savedUsers);
+                    console.log('✅ Usuários carregados:', Object.keys(users));
+                } catch (e) {
+                    console.error('❌ Erro ao carregar usuários:', e);
+                    users = {};
+                }
+            }
+
+            // Inicializar usuários padrão se não existirem
+            if (Object.keys(users).length === 0) {
+                console.log('🔧 Inicializando usuários padrão...');
+                users = {
+                    'leandro': { 
+                        password: '123', 
+                        profile: 'master', 
+                        created: new Date().toISOString(),
+                        status: 'active'
+                    },
+                    'teste.dois': { 
+                        password: 'teste123', 
+                        profile: 'user', 
+                        created: new Date().toISOString(),
+                        status: 'active'
+                    },
+                    'diego.cordeiro': { 
+                        password: 'diego123', 
+                        profile: 'admin', 
+                        created: new Date().toISOString(),
+                        status: 'active'
+                    },
+                    'teste.brasil': { 
+                        password: 'brasil123', 
+                        profile: 'user', 
+                        created: new Date().toISOString(),
+                        status: 'active'
+                    }
+                };
+                saveUsers();
+                console.log('✅ Usuários padrão criados');
+            }
+
+            // Verificar se há usuário logado
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                try {
+                    currentUser = JSON.parse(savedUser);
+                    showMainContent();
+                } catch (e) {
+                    console.error('❌ Erro ao carregar usuário atual:', e);
+                    localStorage.removeItem('currentUser');
+                }
+            }
+        }
+
+        function saveUsers() {
+            try {
+                localStorage.setItem('patioUsers', JSON.stringify(users));
+                console.log('✅ Usuários salvos no localStorage');
+                return true;
+            } catch (e) {
+                console.error('❌ Erro ao salvar usuários:', e);
+                return false;
+            }
+        }
+
+        function login(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value.trim().toLowerCase();
+            const password = document.getElementById('password').value;
+            
+            console.log('🔐 Tentativa de login para:', username);
+            
+            // Verificar credenciais
+            if (users[username] && users[username].password === password) {
+                if (users[username].status === 'active') {
+                    currentUser = {
+                        username: username,
+                        profile: users[username].profile
+                    };
+                    
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    showMessage('authMessage', 'Login realizado com sucesso!', 'success');
+                    
+                    setTimeout(() => {
+                        showMainContent();
+                    }, 1000);
+                    
+                    console.log('✅ Login realizado:', username, users[username].profile);
+                } else {
+                    showMessage('authMessage', 'Usuário inativo. Entre em contato com o administrador.', 'error');
+                }
+            } else {
+                console.log('❌ Credenciais inválidas para:', username);
+                showMessage('authMessage', 'Usuário ou senha incorretos!', 'error');
+            }
+        }
+
+        function createUser(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('newUsername').value.trim().toLowerCase();
+            const password = document.getElementById('newPassword').value;
+            const profile = document.getElementById('userProfile').value;
+            
+            console.log('👤 Criando usuário:', username);
+            
+            if (users[username]) {
+                showMessage('authMessage', 'Usuário já existe!', 'error');
+                return;
+            }
+            
+            if (username.length < 3) {
+                showMessage('authMessage', 'Nome de usuário deve ter pelo menos 3 caracteres!', 'error');
+                return;
+            }
+            
+            if (password.length < 3) {
+                showMessage('authMessage', 'Senha deve ter pelo menos 3 caracteres!', 'error');
+                return;
+            }
+            
+            // Criar usuário
+            users[username] = {
+                password: password,
+                profile: profile,
+                created: new Date().toISOString(),
+                status: 'active'
+            };
+            
+            // Salvar automaticamente
+            if (saveUsers()) {
+                showMessage('authMessage', 'Usuário criado com sucesso!', 'success');
+                
+                // Limpar formulário
+                document.getElementById('newUsername').value = '';
+                document.getElementById('newPassword').value = '';
+                document.getElementById('userProfile').value = 'user';
+                
+                // Ocultar formulário
+                toggleCreateUser();
+                
+                console.log('✅ Usuário criado e salvo:', username);
+            } else {
+                showMessage('authMessage', 'Erro ao salvar usuário!', 'error');
+            }
+        }
+
+        function toggleCreateUser() {
+            const form = document.getElementById('createUserForm');
+            form.classList.toggle('hidden');
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            document.getElementById('authSection').style.display = 'block';
+            document.getElementById('mainContent').style.display = 'none';
+            
+            // Limpar formulários
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('authMessage').innerHTML = '';
+            
+            console.log('👋 Logout realizado');
+        }
+
+        function showMainContent() {
+            document.getElementById('authSection').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+            
+            // Mostrar informações do usuário
+            document.getElementById('userWelcome').textContent = `Bem-vindo, ${currentUser.username} (${currentUser.profile})`;
+            
+            // Mostrar controles master apenas para usuário master
+            if (currentUser.profile === 'master') {
+                document.querySelectorAll('.master-only').forEach(el => {
+                    el.style.display = 'block';
+                });
+            }
+            
+            // Carregar dados
+            loadVehicles();
+            loadUsers();
+        }
+
+        function showMessage(elementId, message, type) {
+            const messageEl = document.getElementById(elementId);
+            messageEl.innerHTML = `<div class="alert alert-${type === 'success' ? 'success' : 'error'}">${message}</div>`;
+            
+            setTimeout(() => {
+                messageEl.innerHTML = '';
+            }, 5000);
+        }
+
+        // Sistema de abas
+        function showTab(tabName) {
+            // Ocultar todas as abas
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Mostrar aba selecionada
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+            
+            // Carregar dados específicos da aba
+            if (tabName === 'consulta') {
+                loadVehicles();
+            } else if (tabName === 'usuarios') {
+                loadUsers();
+            }
+        }
+
+        // Sistema de veículos
+        function registerVehicle(event) {
+            event.preventDefault();
+            
+            const vehicle = {
+                id: Date.now(),
+                placa: document.getElementById('placa').value.toUpperCase(),
+                motorista: document.getElementById('motorista').value,
+                empresa: document.getElementById('empresa').value,
+                dataEntrada: document.getElementById('dataEntrada').value,
+                dataSaida: document.getElementById('dataSaida').value,
+                valorDiaria: parseFloat(document.getElementById('valorDiaria').value),
+                registeredBy: currentUser.username,
+                registeredAt: new Date().toISOString()
+            };
+            
+            vehicles.push(vehicle);
+            saveData();
+            
+            showMessage('registerMessage', 'Veículo registrado com sucesso!', 'success');
+            
+            // Limpar formulário
+            document.getElementById('vehicleForm').reset();
+            setDefaultDate();
+            
+            console.log('🚗 Veículo registrado:', vehicle.placa);
+        }
+
+        function loadVehicles() {
+            const tbody = document.getElementById('vehiclesTableBody');
+            tbody.innerHTML = '';
+            
+            let totalVehicles = 0;
+            let totalValue = 0;
+            
+            // Calcular valores únicos por placa (apenas uma diária por placa)
+            const plateValues = {};
+            
+            vehicles.forEach(vehicle => {
+                const dias = calculateDays(vehicle.dataEntrada, vehicle.dataSaida);
+                const valorTotal = dias > 0 ? vehicle.valorDiaria * dias : vehicle.valorDiaria;
+                
+                // Usar apenas o primeiro registro de cada placa para o total
+                if (!plateValues[vehicle.placa]) {
+                    plateValues[vehicle.placa] = valorTotal;
+                    totalValue += valorTotal;
+                }
+                
+                totalVehicles++;
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${vehicle.placa}</td>
+                    <td>${vehicle.motorista}</td>
+                    <td>${vehicle.empresa}</td>
+                    <td>${formatDate(vehicle.dataEntrada)}</td>
+                    <td>${vehicle.dataSaida ? formatDate(vehicle.dataSaida) : '-'}</td>
+                    <td>${dias}</td>
+                    <td>R$ ${vehicle.valorDiaria.toFixed(2)}</td>
+                    <td>R$ ${valorTotal.toFixed(2)}</td>
+                    <td><span class="status-${vehicle.dataSaida ? 'pago' : 'pendente'}">${vehicle.dataSaida ? 'Finalizado' : 'Ativo'}</span></td>
+                    <td>
+                        <button class="btn btn-primary" onclick="editVehicle(${vehicle.id})" style="margin: 2px; padding: 5px 10px; font-size: 12px;">Editar</button>
+                        ${currentUser.profile === 'master' ? `<button class="btn btn-danger" onclick="deleteVehicle(${vehicle.id})" style="margin: 2px; padding: 5px 10px; font-size: 12px;">Excluir</button>` : ''}
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+            
+            document.getElementById('totalVehicles').textContent = totalVehicles;
+            document.getElementById('totalReceiver').textContent = `R$ ${totalValue.toFixed(2)}`;
+        }
+
+        function calculateDays(dataEntrada, dataSaida) {
+            if (!dataSaida) return 1; // Se não tem data de saída, considera 1 dia
+            
+            const entrada = new Date(dataEntrada);
+            const saida = new Date(dataSaida);
+            const diffTime = saida - entrada;
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            
+            return Math.max(1, diffDays); // Mínimo 1 dia
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return '-';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('pt-BR');
+        }
+
+        function filterVehicles() {
+            const searchPlaca = document.getElementById('searchPlaca').value.toLowerCase();
+            const searchEmpresa = document.getElementById('searchEmpresa').value.toLowerCase();
+            const filterStatus = document.getElementById('filterStatus').value;
+            
+            const rows = document.getElementById('vehiclesTableBody').getElementsByTagName('tr');
+            
+            Array.from(rows).forEach(row => {
+                const placa = row.cells[0].textContent.toLowerCase();
+                const empresa = row.cells[2].textContent.toLowerCase();
+                const status = row.cells[8].textContent.toLowerCase().includes('finalizado') ? 'finalizado' : 'ativo';
+                
+                const matchPlaca = placa.includes(searchPlaca);
+                const matchEmpresa = empresa.includes(searchEmpresa);
+                const matchStatus = !filterStatus || status === filterStatus;
+                
+                row.style.display = (matchPlaca && matchEmpresa && matchStatus) ? '' : 'none';
+            });
+        }
+
+        function editVehicle(id) {
+            const vehicle = vehicles.find(v => v.id === id);
+            if (vehicle) {
+                document.getElementById('placa').value = vehicle.placa;
+                document.getElementById('motorista').value = vehicle.motorista;
+                document.getElementById('empresa').value = vehicle.empresa;
+                document.getElementById('dataEntrada').value = vehicle.dataEntrada;
+                document.getElementById('dataSaida').value = vehicle.dataSaida || '';
+                document.getElementById('valorDiaria').value = vehicle.valorDiaria;
+                
+                // Mudar para aba de registro
+                showTab('registro');
+                document.querySelector('.tab').click();
+                
+                // Remover veículo original
+                vehicles = vehicles.filter(v => v.id !== id);
+                saveData();
+            }
+        }
+
+        function deleteVehicle(id) {
+            if (confirm('Tem certeza que deseja excluir este veículo?')) {
+                vehicles = vehicles.filter(v => v.id !== id);
+                saveData();
+                loadVehicles();
+                console.log('🗑️ Veículo excluído:', id);
+            }
+        }
+
+        function loadUsers() {
+            const tbody = document.getElementById('usersTableBody');
+            tbody.innerHTML = '';
+            
+            Object.entries(users).forEach(([username, userData]) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${username}</td>
+                    <td><span style="color: var(--minerva-${userData.profile === 'master' ? 'danger' : userData.profile === 'admin' ? 'warning' : 'primary'})">${userData.profile.toUpperCase()}</span></td>
+                    <td>${formatDate(userData.created)}</td>
+                    <td><span class="status-${userData.status === 'active' ? 'pago' : 'pendente'}">${userData.status === 'active' ? 'Ativo' : 'Inativo'}</span></td>
+                    <td>
+                        ${currentUser.profile === 'master' && username !== currentUser.username ? `
+                            <button class="btn btn-secondary" onclick="toggleUserStatus('${username}')" style="margin: 2px; padding: 5px 10px; font-size: 12px;">
+                                ${userData.status === 'active' ? 'Desativar' : 'Ativar'}
+                            </button>
+                            <button class="btn btn-danger" onclick="deleteUser('${username}')" style="margin: 2px; padding: 5px 10px; font-size: 12px;">Excluir</button>
+                        ` : ''}
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function toggleUserStatus(username) {
+            if (users[username]) {
+                users[username].status = users[username].status === 'active' ? 'inactive' : 'active';
+                saveUsers();
+                loadUsers();
+                console.log('👤 Status do usuário alterado:', username, users[username].status);
+            }
+        }
+
+        function deleteUser(username) {
+            if (confirm(`Tem certeza que deseja excluir o usuário "${username}"?`)) {
+                delete users[username];
+                saveUsers();
+                loadUsers();
+                console.log('🗑️ Usuário excluído:', username);
+            }
+        }
+
+        // Relatórios
+        function generateReport() {
+            const startDate = document.getElementById('reportStart').value;
+            const endDate = document.getElementById('reportEnd').value;
+            
+            if (!startDate || !endDate) {
+                alert('Por favor, selecione as datas de início e fim.');
+                return;
+            }
+            
+            const filteredVehicles = vehicles.filter(vehicle => {
+                const vehicleDate = new Date(vehicle.dataEntrada);
+                const start = new Date(startDate);
+                const end = new Date(endDate);
+                return vehicleDate >= start && vehicleDate <= end;
+            });
+            
+            let totalValue = 0;
+            const plateValues = {};
+            
+            // Calcular valor total (única diária por placa)
+            filteredVehicles.forEach(vehicle => {
+                const dias = calculateDays(vehicle.dataEntrada, vehicle.dataSaida);
+                const valorTotal = dias > 0 ? vehicle.valorDiaria * dias : vehicle.valorDiaria;
+                
+                if (!plateValues[vehicle.placa]) {
+                    plateValues[vehicle.placa] = valorTotal;
+                    totalValue += valorTotal;
+                }
+            });
+            
+            const reportHtml = `
+                <div style="background: white; padding: 20px; border-radius: 10px; margin-top: 20px;">
+                    <h4>Relatório do Período: ${formatDate(startDate)} a ${formatDate(endDate)}</h4>
+                    <p><strong>Total de Veículos:</strong> ${filteredVehicles.length}</p>
+                    <p><strong>Placas Únicas:</strong> ${Object.keys(plateValues).length}</p>
+                    <p><strong>Valor Total:</strong> R$ ${totalValue.toFixed(2)}</p>
+                    <p><strong>Gerado em:</strong> ${new Date().toLocaleString('pt-BR')}</p>
+                </div>
+            `;
+            
+            document.getElementById('reportResults').innerHTML = reportHtml;
+        }
+
+        // Funções Master
+        function clearAllData() {
+            if (confirm('⚠️ ATENÇÃO: Esta ação irá apagar TODOS os dados de veículos. Esta ação não pode ser desfeita. Tem certeza?')) {
+                if (confirm('🚨 CONFIRMAÇÃO FINAL: Todos os registros de veículos serão perdidos permanentemente. Continuar?')) {
+                    vehicles = [];
+                    saveData();
+                    loadVehicles();
+                    alert('✅ Todos os dados foram limpos com sucesso!');
+                    console.log('🧹 Dados limpos pelo usuário master');
+                }
+            }
+        }
+
+        function exportData() {
+            const data = {
+                vehicles: vehicles,
+                users: users,
+                exportDate: new Date().toISOString(),
+                version: '1.0'
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `patio-brasfrigo-backup-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            console.log('📤 Dados exportados');
+        }
+
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    
+                    if (confirm('⚠️ Importar dados irá substituir todos os dados atuais. Continuar?')) {
+                        if (data.vehicles) vehicles = data.vehicles;
+                        if (data.users) users = data.users;
+                        
+                        saveData();
+                        saveUsers();
+                        loadVehicles();
+                        loadUsers();
+                        
+                        alert('✅ Dados importados com sucesso!');
+                        console.log('📥 Dados importados');
+                    }
+                } catch (error) {
+                    alert('❌ Erro ao importar arquivo. Verifique se o arquivo é válido.');
+                    console.error('Erro na importação:', error);
+                }
+            };
+            reader.readAsText(file);
+            
+            // Limpar input
+            event.target.value = '';
+        }
+
+        // Funções auxiliares
+        function loadData() {
+            const savedVehicles = localStorage.getItem('patioVehicles');
+            if (savedVehicles) {
+                try {
+                    vehicles = JSON.parse(savedVehicles);
+                    console.log('✅ Veículos carregados:', vehicles.length);
+                } catch (e) {
+                    console.error('❌ Erro ao carregar veículos:', e);
+                    vehicles = [];
+                }
+            }
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem('patioVehicles', JSON.stringify(vehicles));
+                console.log('✅ Dados salvos no localStorage');
+            } catch (e) {
+                console.error('❌ Erro ao salvar dados:', e);
+                alert('Erro ao salvar dados. Verifique se há espaço suficiente no navegador.');
+            }
+        }
+
+        function setDefaultDate() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('dataEntrada').value = today;
+        }
+
+        // Log de inicialização
+        console.log('🏢 Sistema Pátio Brasfrigo inicializado');
+        console.log('📅 Data atual:', new Date().toLocaleString('pt-BR'));
+        console.log('🔧 Versão: 2.0 - Firebase Ready');
+    </script>
+</body>
+</html>
